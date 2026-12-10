@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
   BrCadastros - Levantamento das listas do SharePoint conectadas aos apps do Power Apps.
 
@@ -43,7 +43,7 @@ function Get-Prop($obj, [string[]]$caminho) {
     foreach ($p in $caminho) {
         if ($null -eq $atual) { return $null }
         if ($atual -is [System.Collections.IDictionary]) {
-            if ($atual.Contains($p)) { $atual = $atual[$p] } else { return $null }
+            if (@($atual.Keys) -contains $p) { $atual = $atual[$p] } else { return $null }
         } else {
             $prop = $atual.PSObject.Properties[$p]
             if ($null -eq $prop) { return $null }
