@@ -1,0 +1,15 @@
+Hi Serve,
+
+Attached are two files for the SharePoint upload:
+1. UploadToSharePoint_v3.0.1.zip – the upload package (tested on Windows PowerShell 5.1)
+2. FoldersToBeMigrated_V18_EMEA_TSP_OwnerDecisions.xlsm – the workbook to use ("To Be Uploaded?" already filled with the owners' decisions)
+
+Before you start:
+- Extract the whole ZIP to a local folder (e.g. C:\Upload) and run the BAT file from there, not from inside the ZIP.
+- Do not run it "as administrator" (the M: and Y: drives disappear).
+- The old upload script already ran, so copy its StateMatrix.csv (in the Logs folder next to the old script) into a folder called Logs inside the extracted folder: C:\Upload\UploadToSharePoint_v3.0.1\Logs\StateMatrix.csv. This prevents uploading the same files again.
+
+To run:
+1. Run 2_RunUpload.bat and select the workbook.
+2. Check that one of the first lines says "Previous script state: ... processed paths will NOT be uploaded again". If it does not appear, press any key other than UPLOAD to cancel and check the StateMatrix.csv location.
+3. Type UPLOAD to confirm and sign in when the Microsoft window opens (it may be behind other windows).
